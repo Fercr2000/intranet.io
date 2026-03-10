@@ -1,0 +1,258 @@
+/**
+ * @module app/globals.css
+ * @description Estilos globales de la aplicación.
+ * Importa Tailwind CSS y define variables CSS personalizadas para el tema.
+ * Incluye degradados corporativos azul → morado, animaciones premium,
+ * y efectos dinámicos de blur y glow en hover.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * Fuente Inter de Google Fonts
+ * ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+/* ============================================================================
+ * Variables CSS del tema (modo claro y oscuro) — Paleta azul-morado
+ * ========================================================================== */
+:root {
+  --color-primario: #4f46e5;
+  --color-primario-hover: #4338ca;
+  --color-acento: #7c3aed;
+  --fondo: #f8fafc;
+  --fondo-tarjeta: #ffffff;
+  --texto-primario: #111827;
+  --texto-secundario: #6b7280;
+  --borde: #e2e8f0;
+  --gradiente-primario: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+  --gradiente-suave: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+  --sombra-glow: 0 4px 20px rgba(99, 102, 241, 0.12);
+}
+
+.dark {
+  --color-primario: #818cf8;
+  --color-primario-hover: #a5b4fc;
+  --color-acento: #a78bfa;
+  --fondo: #030712;
+  --fondo-tarjeta: #0f172a;
+  --texto-primario: #f1f5f9;
+  --texto-secundario: #94a3b8;
+  --borde: #1e293b;
+  --gradiente-primario: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+  --gradiente-suave: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+  --sombra-glow: 0 4px 20px rgba(99, 102, 241, 0.2);
+}
+
+/* ============================================================================
+ * Estilos base
+ * ========================================================================== */
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto-primario);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+ * Scrollbar personalizada con tinte morado
+ * ========================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #93a2b8, #7c3aed40);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6366f1, #8b5cf6);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #334155, #7c3aed40);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6366f1, #8b5cf6);
+}
+
+/* ============================================================================
+ * Animaciones
+ * ========================================================================== */
+
+/* Entrada suave para las páginas */
+@keyframes entrar-suave {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animar-entrada {
+  animation: entrar-suave 0.3s ease-out;
+}
+
+/* Pulso de glow morado para elementos destacados */
+@keyframes glow-pulso {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
+  }
+}
+
+.glow-pulso {
+  animation: glow-pulso 3s ease-in-out infinite;
+}
+
+/* Shimmer — brillo recorriendo de izquierda a derecha */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Rotación continua suave del fondo degradado */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Flotación suave para elementos decorativos */
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+  66% {
+    transform: translateY(3px) rotate(-1deg);
+  }
+}
+
+/* Palpitación suave para indicadores activos */
+@keyframes latido {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+/* ============================================================================
+ * Utilidades de gradiente y efectos
+ * ========================================================================== */
+@layer utilities {
+  .gradiente-primario {
+    background: var(--gradiente-primario);
+  }
+
+  .gradiente-texto {
+    background: var(--gradiente-primario);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradiente-borde {
+    border-image: var(--gradiente-primario) 1;
+  }
+
+  .glass {
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .dark .glass {
+    background: rgba(15, 23, 42, 0.72);
+  }
+
+  /* Efecto de brillo shimmer horizontal */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(139, 92, 246, 0.06) 30%,
+      rgba(99, 102, 241, 0.12) 50%,
+      rgba(139, 92, 246, 0.06) 70%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* Gradiente animado continuo */
+  .gradiente-animado {
+    background: linear-gradient(-45deg, #3b82f6, #6366f1, #8b5cf6, #6366f1);
+    background-size: 400% 400%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  /* Flotación suave */
+  .flotar {
+    animation: flotar 6s ease-in-out infinite;
+  }
+
+  /* Latido suave */
+  .latido {
+    animation: latido 2s ease-in-out infinite;
+  }
+
+  /* Efecto hover con blur dinámico que se expande */
+  .hover-glow {
+    position: relative;
+  }
+
+  .hover-glow::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0), rgba(139, 92, 246, 0));
+    opacity: 0;
+    filter: blur(8px);
+    transition: all 0.4s ease;
+    z-index: -1;
+  }
+
+  .hover-glow:hover::before {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.1));
+    opacity: 1;
+    filter: blur(16px);
+    inset: -8px;
+  }
+}
